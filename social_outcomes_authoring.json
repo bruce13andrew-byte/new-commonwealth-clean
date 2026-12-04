@@ -1,0 +1,506 @@
+{
+  "shelter": {
+    "0": {
+      "positive": [
+        "Fourteen newcomers gain the same civic status as founding families.",
+        "New households bring labor to repair damaged housing."
+      ],
+      "negative": [
+        "Original residents must divide already thin rations among more people.",
+        "Families fearful of food shortages feel their consent was bypassed."
+      ]
+    },
+    "1": {
+      "positive": [
+        "People who provide childcare or eldercare have their work recognized as service.",
+        "Applicants receive emergency aid even before their contribution is assessed."
+      ],
+      "negative": [
+        "Disabled residents may still face intrusive judgments about what counts as contribution.",
+        "Council reviewers gain discretion over whether newcomers have done enough."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Applicants without influential sponsors get an equal chance at scarce homes.",
+        "Those waiting outside still receive water and emergency shelter."
+      ],
+      "negative": [
+        "Families split by the lottery must live on opposite sides of the gate.",
+        "An unlucky applicant can remain excluded despite equally urgent need."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Sponsors develop direct responsibility for newly arriving households.",
+        "Applicants denied sponsorship have a formal appeals process."
+      ],
+      "negative": [
+        "Travelers without local contacts face disadvantages before appeals are heard.",
+        "Sponsors may favor relatives or familiar trades over people with greater needs."
+      ]
+    }
+  },
+  "water": {
+    "0": {
+      "positive": [
+        "Every resident receives a survival minimum without bidding against neighbors.",
+        "Low-income families can plan their daily needs around a guaranteed ration."
+      ],
+      "negative": [
+        "Rotating maintenance shifts take time away from workers and caregivers.",
+        "Unskilled shifts may leave vital pump maintenance to people without training."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Repair crews have an incentive to keep the water infrastructure working.",
+        "Every household retains a guaranteed minimum drinking supply."
+      ],
+      "negative": [
+        "Farmers and caregivers may argue that their essential work deserves equal priority.",
+        "Households requiring more than the minimum have less bargaining power than repairers."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Residents can earn extra water access through recognized contributions.",
+        "Price caps and hardship funding keep an avenue open for poorer families."
+      ],
+      "negative": [
+        "People unable to log formal work credits can be left behind.",
+        "Cooperative administrators acquire power over the value of different forms of labor."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Founding families retain a predictable supply while they maintain existing homes.",
+        "New arrivals still receive a guaranteed minimum for survival."
+      ],
+      "negative": [
+        "New residents have less water for washing, farming, or family care.",
+        "A distinction based on arrival date can harden into a permanent social hierarchy."
+      ]
+    }
+  },
+  "theft": {
+    "0": {
+      "positive": [
+        "The harmed household can seek practical restitution rather than only punishment.",
+        "The accused family receives support that may prevent another theft."
+      ],
+      "negative": [
+        "Victims may see a restorative meeting as insufficient accountability.",
+        "Residents with fewer goods to repay can struggle to meet restitution terms."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Independent hearings establish a consistent rule for property offenses.",
+        "Community labor repairs harm without permanently excluding the accused."
+      ],
+      "negative": [
+        "A sentence removes hours the accused might need for family care.",
+        "People with physical limitations may bear a heavier burden from mandatory service."
+      ]
+    },
+    "2": {
+      "positive": [
+        "The young accused person can remain in the settlement under supervision.",
+        "A youth advocate can challenge unfair supervision conditions."
+      ],
+      "negative": [
+        "Restricted access can stigmatize the accused long after the incident.",
+        "Supervisors may intrude deeply into family relationships and movement."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Victims can choose a less adversarial path toward restitution.",
+        "The accused family has a chance to participate in a negotiated outcome."
+      ],
+      "negative": [
+        "Unequal negotiating power may pressure vulnerable families to accept unfavorable terms.",
+        "A victim may feel social pressure to forgive before trust is restored."
+      ]
+    }
+  },
+  "medicine": {
+    "0": {
+      "positive": [
+        "Patients with the most urgent clinical need receive priority consideration.",
+        "Independent medics can limit favoritism by powerful households."
+      ],
+      "negative": [
+        "People with chronic conditions may fear being deemed less likely to benefit.",
+        "Patients and families may disagree with opaque medical predictions."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Keeping caregivers healthy can protect many dependent residents.",
+        "Repair crews can maintain the settlement's essential systems."
+      ],
+      "negative": [
+        "Those outside designated essential jobs may wait despite serious illness.",
+        "Council members must decide whose work counts as indispensable."
+      ]
+    },
+    "2": {
+      "positive": [
+        "People of similar clinical eligibility have equal odds regardless of wealth.",
+        "An open lottery reduces opportunities for private favors."
+      ],
+      "negative": [
+        "Very sick families may feel a random draw disregards desperation.",
+        "Residents with rare conditions may still be excluded during initial screening."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Urgent patients retain a designated supply of treatment.",
+        "Essential workers and lottery participants each have a defined route to care."
+      ],
+      "negative": [
+        "Each pool is smaller than it would be under a single-priority rule.",
+        "Administrators may struggle to resolve cases straddling multiple categories."
+      ]
+    }
+  },
+  "government": {
+    "0": {
+      "positive": [
+        "Residents can remove representatives through public recall.",
+        "Shared budget oversight reduces reliance on one powerful official."
+      ],
+      "negative": [
+        "Frequent elections can interrupt urgent rebuilding decisions.",
+        "Minority viewpoints may struggle to win representation in majoritarian contests."
+      ]
+    },
+    "1": {
+      "positive": [
+        "A known executive can coordinate urgent repairs promptly.",
+        "Council and court checks protect residents from unrestricted searches."
+      ],
+      "negative": [
+        "Residents may have little influence between executive elections.",
+        "Oversight bodies can be pressured when a crisis is declared."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Clear emergency leadership can mobilize supplies during a sudden threat.",
+        "Time limits and audits create routes to evaluate the coordinator."
+      ],
+      "negative": [
+        "Opponents may fear the emergency office becoming permanent.",
+        "Residents harmed during the emergency may have limited immediate recourse."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Neighborhoods can address concerns that the central square overlooks.",
+        "Rotating delegates give local groups direct representation."
+      ],
+      "negative": [
+        "Wealthier neighborhoods may organize and bargain more effectively.",
+        "Coordinating several assemblies can delay settlement-wide aid."
+      ]
+    }
+  },
+  "land": {
+    "0": {
+      "positive": [
+        "Landless families have a pathway to cultivate shared farmland.",
+        "Common ownership limits accumulation by the strongest early claimants."
+      ],
+      "negative": [
+        "Farmers may hesitate to improve plots without lasting control.",
+        "Disagreements over need and contribution can divide lease committees."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Small farmers can build secure holdings within acreage limits.",
+        "A public reserve protects access for future residents."
+      ],
+      "negative": [
+        "Land prices can still disadvantage new arrivals with few goods.",
+        "Appeals over boundaries may consume scarce council attention."
+      ]
+    },
+    "2": {
+      "positive": [
+        "People who clear hazardous ground receive secure long-term claims.",
+        "Harvest levies return part of private gains to public stores."
+      ],
+      "negative": [
+        "Residents lacking tools or physical capacity cannot compete equally for titles.",
+        "Early landowners can pass advantages to their families."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Future generations gain protected soil, water, and habitat.",
+        "Farmers and conservation stewards share a place in land decisions."
+      ],
+      "negative": [
+        "Short-term food production may be constrained by environmental protections.",
+        "Families needing immediate plots can feel excluded by expert committees."
+      ]
+    }
+  },
+  "surveillance": {
+    "0": {
+      "positive": [
+        "Residents gain protection against searches based on rumor alone.",
+        "Independent review creates records for challenging misuse of power."
+      ],
+      "negative": [
+        "Families facing immediate threats may find approval too slow.",
+        "Residents without legal knowledge may struggle to request protective action."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Guards can monitor clear perimeter threats during a limited window.",
+        "Published audits make unusual patrol actions more accountable."
+      ],
+      "negative": [
+        "People living near the perimeter may experience repeated observation.",
+        "Temporary programs can be extended under continuing fear."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Neighborhood residents shape patrol rules through consent.",
+        "Volunteers can build trust by helping without broad search powers."
+      ],
+      "negative": [
+        "Quieter residents may not feel free to refuse neighbors in uniform.",
+        "Emergency exceptions can be stretched when danger is hard to verify."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Commanders can respond rapidly to urgent reports of danger.",
+        "Mandatory review gives affected residents a later challenge route."
+      ],
+      "negative": [
+        "Homes may be searched before any independent evidence review.",
+        "Residents targeted by a mistaken search cannot fully undo the intrusion."
+      ]
+    }
+  },
+  "trial": {
+    "0": {
+      "positive": [
+        "People accused of wrongdoing receive formal advocates and appeal rights.",
+        "Independent judges can resist pressure from the council's friends."
+      ],
+      "negative": [
+        "Hearings may be slow while the community faces immediate danger.",
+        "Residents without time or literacy may struggle to participate fully."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Ordinary residents help decide cases affecting their own community.",
+        "Published evidence rules limit manipulation by powerful officials."
+      ],
+      "negative": [
+        "Jury members may face pressure when the accused is well known.",
+        "Random selection can remove caregivers from essential household work."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Time limits prevent unresolved cases from lingering indefinitely.",
+        "A defender and independent appeal preserve some procedural checks."
+      ],
+      "negative": [
+        "Fast hearings may miss witnesses and important context.",
+        "Security officials can frame disputes in terms that prejudice jurors."
+      ]
+    },
+    "3": {
+      "positive": [
+        "The council must explain evidence and sanctions publicly.",
+        "Residents can hold powerful officials answerable through confirmation votes."
+      ],
+      "negative": [
+        "Popular anger may overwhelm evidence about an individual case.",
+        "Unpopular accused residents may be less safe than well-connected ones."
+      ]
+    }
+  },
+  "fever": {
+    "0": {
+      "positive": [
+        "People required to isolate receive food and paid replacement shifts.",
+        "Medical review offers a route out of unnecessary restrictions."
+      ],
+      "negative": [
+        "Residents confined at home lose freedom of movement.",
+        "Families in crowded housing may find safe isolation impossible."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Residents retain autonomy over their movement and treatment decisions.",
+        "Free tests and replacement rations make voluntary precautions accessible."
+      ],
+      "negative": [
+        "High-risk households may remain exposed to neighbors who refuse isolation.",
+        "Caregivers must manage uncertainty without enforceable protections."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Targeted closures avoid shutting down the entire settlement.",
+        "Independent renewal votes limit the life of a cordon."
+      ],
+      "negative": [
+        "Residents of affected streets bear concentrated economic losses.",
+        "Neighbors separated by a district boundary may distrust the rule."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Essential workers can keep food, water, and medical systems running.",
+        "Appeals and limited permits provide exceptions for urgent needs."
+      ],
+      "negative": [
+        "People not deemed essential may receive medicines later.",
+        "Permit decisions can favor well-known workers over invisible caregivers."
+      ]
+    }
+  },
+  "speech": {
+    "0": {
+      "positive": [
+        "People can criticize leaders without fear of punishment for unpopular views.",
+        "Open rebuttals let residents examine competing evidence themselves."
+      ],
+      "negative": [
+        "Rumors may spread quickly before reliable corrections reach everyone.",
+        "Families falsely accused can experience harm despite later rebuttals."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Political dissent remains protected from blanket censorship.",
+        "Victims of specific threats gain a process for accountability."
+      ],
+      "negative": [
+        "Defining an actionable threat can still chill heated debate.",
+        "Poorly represented residents may lack the means to defend their speech."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Officials can interrupt a rapidly escalating harmful broadcast.",
+        "A later review can establish whether the interruption was justified."
+      ],
+      "negative": [
+        "Critics may be silenced precisely when public scrutiny matters most.",
+        "A short pause can suppress time-sensitive warnings as well as rumors."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Residents gain an independent channel to verify urgent information.",
+        "Corrections can reach households without removing rival voices."
+      ],
+      "negative": [
+        "Public funding may affect perceptions of the broadcaster's independence.",
+        "Small neighborhood groups may struggle to obtain equal airtime."
+      ]
+    }
+  },
+  "education": {
+    "0": {
+      "positive": [
+        "All children gain access to foundational reading and numeracy.",
+        "Girls, boys, and new arrivals attend the same basic school."
+      ],
+      "negative": [
+        "Shared teaching shifts can exhaust parents and caregivers.",
+        "Families with distinct traditions may resist a common curriculum."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Every child gets basic instruction before specialized selection.",
+        "Advanced training can prepare scarce medical and technical workers."
+      ],
+      "negative": [
+        "Children with tutoring advantages may perform better on entrance exams.",
+        "Students who develop skills later can be excluded too early."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Families can preserve local traditions through household teaching.",
+        "Guild apprentices can learn directly from working craftspeople."
+      ],
+      "negative": [
+        "Children without strong family or guild networks receive uneven support.",
+        "Inspectors may struggle to enforce consistent literacy standards."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Founding families gain a return on the materials they contributed.",
+        "Tutoring offers excluded children at least some educational support."
+      ],
+      "negative": [
+        "Children of later arrivals wait behind established households.",
+        "Inherited admission priority can normalize unequal civic standing."
+      ]
+    }
+  },
+  "constitution": {
+    "0": {
+      "positive": [
+        "Residents gain enforceable protections against sudden majority decisions.",
+        "An independent court can hear claims from marginalized households."
+      ],
+      "negative": [
+        "Urgent reforms may be delayed by constitutional litigation.",
+        "Judges can become a powerful group with limited democratic oversight."
+      ]
+    },
+    "1": {
+      "positive": [
+        "Future generations can revise rules through regular citizen conventions.",
+        "Residents have recurring opportunities to challenge founding decisions."
+      ],
+      "negative": [
+        "Unpopular minorities may fear rights shifting with public opinion.",
+        "Frequent conventions consume labor and make long-term planning harder."
+      ]
+    },
+    "2": {
+      "positive": [
+        "Leaders can halt a reckless security decision during an emergency.",
+        "A sunset date and public reporting create formal accountability."
+      ],
+      "negative": [
+        "An executive veto can silence a majority's considered judgment.",
+        "Residents may grow accustomed to extraordinary powers that persist."
+      ]
+    },
+    "3": {
+      "positive": [
+        "Neighborhoods can tailor local institutions while sharing fundamental rights.",
+        "Dispersed authority can give minority communities room to govern themselves."
+      ],
+      "negative": [
+        "Disputes between districts may leave urgent needs unresolved.",
+        "Wealthier districts may wield more bargaining power over shared resources."
+      ]
+    }
+  }
+}
