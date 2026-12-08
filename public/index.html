@@ -31,6 +31,8 @@
 .discuss-clock-stack{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:145px}
 .discuss-clock-stack .disc-adjust{background:#394040;border:2px solid #9bada4;color:#eafde3;padding:7px 10px;font:bold 12px Consolas,monospace}
 .discuss-clock-stack .disc-adjust:hover{border-color:#c0ecac}
+.discuss-clock-adjustments{display:flex;gap:6px;flex-wrap:wrap}
+.discuss-clock-adjustments .disc-adjust{min-width:64px;white-space:nowrap}
 .discuss-action-area{flex:1;min-width:190px}
 .discuss-action-area .discuss-buttons{margin-top:10px}
 .discuss-count{font:bold clamp(30px,4.2vw,53px) Consolas,monospace;letter-spacing:2px;font-variant-numeric:tabular-nums;color:#d7f6c8;text-shadow:2px 2px #15211a}
@@ -383,12 +385,24 @@ function formatClock(ms){const n=Math.max(0,Math.ceil(ms/1000));return String(Ma
 function clockControls(){
  const t=discussionClock(),time=remainingClockMs(t);
  const finished=t.status==='complete'||(t.status==='running'&&time===0);
- return `<section class="discuss-control${time<=10000&&time>0?' time-low':''}" id="discussion-clock"><div class="discuss-header">◷ PUBLIC DISCUSSION TIMER · 60 SECONDS</div><div class="disc-top"><div class="discuss-clock-stack"><span class="discuss-count" id="disc-time">${formatClock(time)}</span><button class="disc-adjust" data-action="disc-reset">↻ RESET TO 1:00</button></div><div class="discuss-action-area"><span class="discuss-description" id="disc-caption">${finished?'Discussion finished. You may open private voting.':t.status==='running'?'The timer is visible on the public screen.':t.status==='paused'?'Paused by the facilitator.':'Press Start when the group is ready. The public screen will show the countdown.'}</span><div class="discuss-buttons" id="disc-buttons">${t.status==='ready'?'<button data-action="disc-start">▶ START DISCUSSION</button>':t.status==='running'?'<button class="alt" data-action="disc-pause">Ⅱ PAUSE</button>':t.status==='paused'?'<button data-action="disc-resume">▶ RESUME</button>':''}</div></div></div></section>`;
+ return `<section class="discuss-control${time<=10000&&time>0?' time-low':''}" id="discussion-clock"><div class="discuss-header">◷ PUBLIC DISCUSSION TIMER</div><div class="disc-top"><div class="discuss-clock-stack"><span class="discuss-count" id="disc-time">${formatClock(time)}</span><div class="discuss-clock-adjustments"><button class="disc-adjust" data-action="disc-minus30">− 30 SEC</button><button class="disc-adjust" data-action="disc-plus30">+ 30 SEC</button></div><button class="disc-adjust" data-action="disc-reset">↻ RESET TO 1:00</button></div><div class="discuss-action-area"><span class="discuss-description" id="disc-caption">${finished?'Discussion finished. You may open private voting.':t.status==='running'?'The timer is visible on the public screen.':t.status==='paused'?'Paused by the facilitator.':'Press Start when the group is ready. The public screen will show the countdown.'}</span><div class="discuss-buttons" id="disc-buttons">${t.status==='ready'?'<button data-action="disc-start">▶ START DISCUSSION</button>':t.status==='running'?'<button class="alt" data-action="disc-pause">Ⅱ PAUSE</button>':t.status==='paused'?'<button data-action="disc-resume">▶ RESUME</button>':''}</div></div></div></section>`;
 }
 function operateDiscussion(action){
  if(state.screen!=='case')return;
  const t=discussionClock();
  if(action==='disc-reset'){t.status='ready';t.remainingMs=DISCUSSION_MS;t.endsAt=null}
+ else if(action==='disc-minus30'||action==='disc-plus30'){
+  const adjustment=action==='disc-plus30'?30000:-30000;
+  const remaining=Math.max(0,Math.min(3600000,remainingClockMs(t)+adjustment));
+  if(t.status==='running'&&remaining>0){
+   t.remainingMs=remaining;t.endsAt=Date.now()+remaining;
+  }else{
+   // Preserve pause/ready state, allow a completed timer to be extended and resumed.
+   t.remainingMs=remaining;t.endsAt=null;
+   if(remaining===0)t.status='complete';
+   else if(t.status==='complete')t.status='paused';
+  }
+ }
  else if(action==='disc-start'||action==='disc-resume'){
   if(t.status==='complete')return;
   t.endsAt=Date.now()+Math.max(0,t.remainingMs);t.status='running';
