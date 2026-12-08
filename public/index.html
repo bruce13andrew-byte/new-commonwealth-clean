@@ -103,9 +103,14 @@ function councilJoinURL(){return remoteSession?remoteJoinBase.replace(/\/$/,'')+
 function remoteView(){
  const s=state,c=cases[s.caseIdx];let phase='lobby',roundId='lobby-'+s.year+'-'+s.caseIdx;
  let title='',story='',question='',options=[],results=null,narrative=null;
- const simpleOptions=()=>c.opts.map((o,i)=>({id:String(i),label:o.label,trade:o.trade,disabled:!s.candidates.includes(i)||isLocked(c,i)}));
+ // The exact same effective-law restrictions drive the public scenario and every phone ballot.
+ const lockedByLaw=new Map(getRestrictions(c).map(r=>[r.choice,r]));
+ const simpleOptions=()=>c.opts.map((o,i)=>{
+  const restriction=lockedByLaw.get(i),eliminated=!s.candidates.includes(i);
+  return {id:String(i),label:o.label,trade:o.trade,disabled:!!restriction||eliminated,locked:!!restriction,lockReason:restriction?.why||'',eliminated};
+ });
  if(s.screen==='case'||s.screen==='phoneVoting'||s.screen==='tally'||s.screen==='deadlock'||s.screen==='outcome'){
-  title=c.title;story=c.story;question=c.question;options=s.screen==='case'?c.opts.map((o,i)=>({id:String(i),label:o.label,trade:o.trade,disabled:isLocked(c,i)})):simpleOptions();
+  title=c.title;story=c.story;question=c.question;options=s.screen==='case'?c.opts.map((o,i)=>{const restriction=lockedByLaw.get(i);return {id:String(i),label:o.label,trade:o.trade,disabled:!!restriction,locked:!!restriction,lockReason:restriction?.why||''};}):simpleOptions();
   roundId='case-'+s.caseIdx+'-'+s.round;
   if(s.screen==='case')phase='discussion';
   else if(s.screen==='phoneVoting')phase='vote';
