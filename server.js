@@ -14,7 +14,9 @@ function room(id){return rooms.get(String(id||'').trim().toUpperCase())}
 function player(r,token){return [...r.players.values()].find(p=>p.token===token)}
 const active=r=>[...r.players.values()].filter(p=>p.active);
 const mask=(p)=>({id:p.id,name:p.name,active:p.active,reason:p.reason||null});
-const choiceValid=(r,val)=>r.public.phase==='vote'&&r.public.options?.some((o)=>o.id===val&&!o.disabled);
+// Server-side enforcement: a restricted or runoff-eliminated option is never countable,
+// even when a phone submits a forged or stale choice ID.
+const choiceValid=(r,val)=>r.public.phase==='vote'&&r.public.options?.some((o)=>o.id===val&&!o.disabled&&!o.locked&&!o.eliminated);
 function finishIfReady(r){const voters=active(r),count=voters.filter(p=>r.votes.has(p.id)).length;if(r.public.phase==='vote'&&voters.length>0&&count===voters.length)r.complete=true;}
 function getLan(){let ips=[];for(const list of Object.values(os.networkInterfaces()))for(const n of list||[]){if(n.family==='IPv4'&&!n.internal)ips.push(n.address)}return ips[0]||'localhost'}
 const lan=getLan();
@@ -86,7 +88,7 @@ async function api(req,res,url){
   if(op==='/api/host/push'&&req.method==='POST'){
    const revision=Number(data.revision);if(!Number.isFinite(revision)||revision<r.revision)return send(res,200,{ok:true,ignored:true});
    const pub=data.public;if(!pub||typeof pub!=='object'||String(JSON.stringify(pub)).length>30000)return send(res,400,{error:'Invalid state packet.'});
-   const safe={phase:['lobby','discussion','vote','result','tie','amendSelect','amendDraft'].includes(pub.phase)?pub.phase:'lobby',year:Number(pub.year)||0,roundId:String(pub.roundId||'').slice(0,120),title:String(pub.title||'').slice(0,180),story:String(pub.story||'').slice(0,2600),question:String(pub.question||'').slice(0,500),options:Array.isArray(pub.options)?pub.options.slice(0,6).map(o=>({id:String(o.id).slice(0,16),label:String(o.label||'').slice(0,500),trade:String(o.trade||'').slice(0,500),disabled:!!o.disabled})):[],results:pub.results||null,narrative:pub.narrative||null};
+   const safe={phase:['lobby','discussion','vote','result','tie','amendSelect','amendDraft'].includes(pub.phase)?pub.phase:'lobby',year:Number(pub.year)||0,roundId:String(pub.roundId||'').slice(0,120),title:String(pub.title||'').slice(0,180),story:String(pub.story||'').slice(0,2600),question:String(pub.question||'').slice(0,500),options:Array.isArray(pub.options)?pub.options.slice(0,6).map(o=>({id:String(o.id).slice(0,16),label:String(o.label||'').slice(0,500),trade:String(o.trade||'').slice(0,500),disabled:!!o.disabled||!!o.locked||!!o.eliminated,locked:!!o.locked,eliminated:!!o.eliminated,lockReason:String(o.lockReason||'').slice(0,500)})):[],results:pub.results||null,narrative:pub.narrative||null};
    if(safe.phase==='vote'&&(r.public.roundId!==safe.roundId||r.public.phase!=='vote')){r.votes=new Map();r.complete=false}
    r.public=safe;r.revision=revision;finishIfReady(r);return send(res,200,{ok:true});
   }
