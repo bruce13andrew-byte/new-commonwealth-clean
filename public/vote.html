@@ -33,18 +33,26 @@ function render(data){
   cast.classList.add('hidden');leave.classList.remove('hidden');stage.innerHTML=`<div class="year">COUNCIL MEMBER: ${esc(ticket.name)}</div><div class="waiting"><div class="spin">◆</div><h2>${data.phase==='lobby'?'WAITING FOR THE COUNCIL':'THE ASSEMBLY IS PREPARING'}</h2><p>Keep this page open. Your ballot will appear when the next situation is ready.</p></div>`;return;
  }
  const opts=data.options||[];
+ const eligible=o=>o&&!o.disabled&&!o.locked&&!o.eliminated;
+ // A law or runoff may have changed while the phone was on this page.
+ // Never preserve a selection that the council's current rules prohibit.
+ if(selected!==null&&!opts.some(o=>o.id===selected&&eligible(o)))selected=null;
  if(data.sealed||waiting){
   cast.classList.add('hidden');leave.classList.remove('hidden');stage.innerHTML=`<div class="year">YEAR ${data.year} · SEALED BALLOT</div><div class="waiting"><div class="spin">⚖</div><h2>WAITING ON THE COUNCIL'S RESULT</h2><p>Your vote has been cast privately.</p><p class="muted">${data.ballotsReceived} / ${data.total} ballots sealed</p></div>`;return;
  }
  cast.classList.remove('hidden');leave.classList.remove('hidden');
  const votingOpen=data.phase==='vote';
- stage.innerHTML=`<div class="year">YEAR ${data.year} · ${votingOpen?'PRIVATE BALLOT':'DISCUSS THE SITUATION'}</div><h2 class="title">${esc(data.title)}</h2><div class="story">${esc(data.story||'')}</div><div class="question">${esc(data.question||'')}</div>${opts.map((o,i)=>`<button type="button" class="option ${selected===o.id?'selected':''}" data-choice="${esc(o.id)}" ${o.disabled?'disabled':''}><b>${'ABCDEF'[i]}.</b> ${esc(o.label)}${o.trade?`<span class="trade">${esc(o.trade)}</span>`:''}</button>`).join('')}${!votingOpen?'<p class="notyet">Discuss with your council. Private voting opens when the facilitator calls the ballot.</p>':''}`;
- stage.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.choice;render(data)}));
- cast.disabled=!votingOpen||selected===null;
+ stage.innerHTML=`<div class="year">YEAR ${data.year} · ${votingOpen?'PRIVATE BALLOT':'DISCUSS THE SITUATION'}</div><h2 class="title">${esc(data.title)}</h2><div class="story">${esc(data.story||'')}</div><div class="question">${esc(data.question||'')}</div>${opts.map((o,i)=>`<button type="button" class="option ${selected===o.id&&eligible(o)?'selected':''}" data-choice="${esc(o.id)}" ${eligible(o)?'':'disabled aria-disabled="true"'}><b>${'ABCDEF'[i]}.</b> ${esc(o.label)}${o.trade?`<span class="trade">${esc(o.trade)}</span>`:''}${o.locked?`<span class="trade" style="color:#e7a5a1">⛔ BLOCKED BY EARLIER LAW${o.lockReason?' — '+esc(o.lockReason):''}</span>`:o.eliminated?'<span class="trade">Not on this runoff ballot</span>':''}</button>`).join('')}${!votingOpen?'<p class="notyet">Discuss with your council. Private voting opens when the facilitator calls the ballot.</p>':''}`;
+ stage.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+  const option=opts.find(o=>o.id===btn.dataset.choice);
+  if(!eligible(option)||!votingOpen)return;
+  selected=option.id;render(data);
+ }));
+ cast.disabled=!votingOpen||selected===null||!opts.some(o=>o.id===selected&&eligible(o));
  cast.textContent='CAST VOTE';
 }
 async function poll(){if(!ticket||localLeft)return;try{const u=new URL('/api/room/state',location.origin);u.searchParams.set('room',ticket.room);u.searchParams.set('token',ticket.token);const r=await fetch(u,{cache:'no-store'}),data=await r.json();if(!r.ok)throw Error(data.error||'Disconnected');render(data)}catch(e){stage.innerHTML='<p class="error">'+esc(e.message)+'</p><p class="muted">Trying to reconnect to the council...</p>';cast.disabled=true}}
-cast.addEventListener('click',async()=>{if(!ticket||!current||selected===null||current.phase!=='vote')return;cast.disabled=true;try{await api('/api/room/vote',{room:ticket.room,token:ticket.token,roundId:current.roundId,choice:selected});waiting=true;poll()}catch(e){alert(e.message);poll()}});
+cast.addEventListener('click',async()=>{if(!ticket||!current||selected===null||current.phase!=='vote'||!(current.options||[]).some(o=>o.id===selected&&!o.disabled&&!o.locked&&!o.eliminated))return;cast.disabled=true;try{await api('/api/room/vote',{room:ticket.room,token:ticket.token,roundId:current.roundId,choice:selected});waiting=true;poll()}catch(e){alert(e.message);poll()}});
 leave.addEventListener('click',async()=>{if(!ticket||!confirm('Leave the council? You will not be able to cast future votes in this session.'))return;try{await api('/api/room/leave',{room:ticket.room,token:ticket.token});localLeft=true;localStorage.removeItem('new-commonwealth.phone.ticket');stage.innerHTML='<div class="waiting"><h2>YOU HAVE LEFT THE COUNCIL</h2><p>Your seat is no longer counted in future voting rounds.</p></div>';cast.classList.add('hidden');leave.classList.add('hidden')}catch(e){alert(e.message)}});
 if(ticket)poll();else joinScreen();setInterval(poll,850);
 })();
